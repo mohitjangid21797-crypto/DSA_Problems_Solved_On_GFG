@@ -21,9 +21,107 @@ false
 - **Expected Time Complexity:** O(V + E)
 - **Expected Auxiliary Space Complexity:** O(V)
 
-### Accepted Solutions (2)
+### Accepted Solutions (4)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-08 21:16:40
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+import java.util.*;
+
+class Solution {
+    public boolean isCyclic(ArrayList<ArrayList<Integer>> Adj) {
+        int vertex = Adj.size();
+      ArrayList<Integer>indegree = new ArrayList<>();
+              for (int i = 0; i < vertex; i++) {
+                  indegree.add(0);
+              }
+              for (int i = 0; i <vertex; i++) {
+                  for (int j = 0; j < Adj.get(i).size(); j++) {
+                      int index = Adj.get(i).get(j);
+                      indegree.set(index , indegree.get(index)+1);
+                  }
+              }
+              Queue<Integer>q = new ArrayDeque<>();
+              for (int i = 0; i <vertex; i++) {
+                  if(indegree.get(i)==0)
+                      q.add(i);
+              }
+              ArrayList<Integer>ans = new ArrayList<>();
+              while (!q.isEmpty()) {
+                  int temp = q.poll();
+                  ans.add(temp);
+                  for (int i = 0; i <Adj.get(temp).size(); i++) {
+                      int index = Adj.get(temp).get(i);
+                      indegree.set(index , indegree.get(index)-1);
+                      if(indegree.get(index)==0)
+                          q.add(Adj.get(temp).get(i));
+                  }
+              }
+              int count = ans.size();
+               if(count!=vertex)
+                   return true;
+               else 
+                  return false;
+        
+        
+    }
+}
+```
+
+#### Solution 2 (Java)
+
+- **Submitted:** 2026-12-08 21:16:31
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+import java.util.*;
+
+class Solution {
+    public boolean isCyclic(ArrayList<ArrayList<Integer>> Adj) {
+        int vertex = Adj.size();
+      ArrayList<Integer>indegree = new ArrayList<>();
+              for (int i = 0; i < vertex; i++) {
+                  indegree.add(0);
+              }
+              for (int i = 0; i <vertex; i++) {
+                  for (int j = 0; j < Adj.get(i).size(); j++) {
+                      int index = Adj.get(i).get(j);
+                      indegree.set(index , indegree.get(index)+1);
+                  }
+              }
+              Queue<Integer>q = new ArrayDeque<>();
+              for (int i = 0; i <vertex; i++) {
+                  if(indegree.get(i)==0)
+                      q.add(i);
+              }
+              ArrayList<Integer>ans = new ArrayList<>();
+              while (!q.isEmpty()) {
+                  int temp = q.poll();
+                  ans.add(temp);
+                  for (int i = 0; i <Adj.get(temp).size(); i++) {
+                      int index = Adj.get(temp).get(i);
+                      indegree.set(index , indegree.get(index)-1);
+                      if(indegree.get(index)==0)
+                          q.add(Adj.get(temp).get(i));
+                  }
+              }
+              int count = ans.size();
+               if(count!=vertex)
+                   return true;
+               else 
+                  return false;
+        
+        
+    }
+}
+```
+
+#### Solution 3 (Java)
 
 - **Submitted:** 2026-12-08 19:49:32
 - **Status:** Correct
@@ -70,7 +168,7 @@ class Solution {
 }
 ```
 
-#### Solution 2 (Java)
+#### Solution 4 (Java)
 
 - **Submitted:** 2026-12-08 19:49:04
 - **Status:** Correct
@@ -117,4 +215,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/8/2026, 8:04:05 PM*
+*Generated on: 12/8/2026, 9:31:14 PM*
