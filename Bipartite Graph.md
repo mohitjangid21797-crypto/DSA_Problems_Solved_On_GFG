@@ -21,9 +21,184 @@ true
 - **Expected Time Complexity:** O(V + E)
 - **Expected Auxiliary Space Complexity:** O(V)
 
-### Accepted Solutions (2)
+### Accepted Solutions (5)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-10 18:18:51
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public boolean isBipartite(ArrayList<ArrayList<Integer>> Adj) {
+        // code here
+        int vertex = Adj.size();
+        Queue<Integer>q= new ArrayDeque<>();
+                ArrayList<Integer>Coloured = new ArrayList<>();
+                for (int i = 0; i <vertex; i++) {
+                    Coloured.add(-1);
+                }
+
+                   boolean ans = true;
+                // if graph is disconnected then:
+                        for (int i1 = 0; i1 <vertex; i1++) {
+                            if(Coloured.get(i1)==-1){
+                               q.add(i1);
+                        Coloured.set(i1 , 0);
+                        while (!q.isEmpty()) {
+                            int temp = q.poll();
+                            int color = Coloured.get(temp);
+                            int length = Adj.get(temp).size();
+                            for (int i = 0; i <length; i++) {
+                                int index = Adj.get(temp).get(i);
+                                if(Coloured.get(index)==-1){
+                                    if(color == 0)
+                                        Coloured.set(index , 1);
+                                    else
+                                        Coloured.set(index, 0);
+
+                                    q.add(index);
+                                }
+                                else
+                                {
+                                    if(Coloured.get(index)==color){
+                                        ans = false;
+                                        break;
+                                    }
+                                    else
+                                        continue;
+                                }
+                            }
+                        }
+
+                            }
+                        }
+                        if(ans)
+                        return true;
+                        else
+                        return false;
+                        
+                        
+    }
+}
+```
+
+#### Solution 2 (Java)
+
+- **Submitted:** 2026-12-10 18:18:37
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public boolean isBipartite(ArrayList<ArrayList<Integer>> Adj) {
+        // code here
+        int vertex = Adj.size();
+        Queue<Integer>q= new ArrayDeque<>();
+                ArrayList<Integer>Coloured = new ArrayList<>();
+                for (int i = 0; i <vertex; i++) {
+                    Coloured.add(-1);
+                }
+
+                   boolean ans = true;
+                // if graph is disconnected then:
+                        for (int i1 = 0; i1 <vertex; i1++) {
+                            if(Coloured.get(i1)==-1){
+                               q.add(i1);
+                        Coloured.set(i1 , 0);
+                        while (!q.isEmpty()) {
+                            int temp = q.poll();
+                            int color = Coloured.get(temp);
+                            int length = Adj.get(temp).size();
+                            for (int i = 0; i <length; i++) {
+                                int index = Adj.get(temp).get(i);
+                                if(Coloured.get(index)==-1){
+                                    if(color == 0)
+                                        Coloured.set(index , 1);
+                                    else
+                                        Coloured.set(index, 0);
+
+                                    q.add(index);
+                                }
+                                else
+                                {
+                                    if(Coloured.get(index)==color){
+                                        ans = false;
+                                        break;
+                                    }
+                                    else
+                                        continue;
+                                }
+                            }
+                        }
+
+                            }
+                        }
+                        if(ans)
+                        return true;
+                        else
+                        return false;
+                        
+                        
+    }
+}
+```
+
+#### Solution 3 (Java)
+
+- **Submitted:** 2026-12-10 18:11:15
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public boolean isBipartite(ArrayList<ArrayList<Integer>> Adj) {
+        // code here
+        int vertex = Adj.size();
+        Queue<Integer>q= new ArrayDeque<>();
+                ArrayList<Integer>Coloured = new ArrayList<>();
+                for (int i = 0; i <vertex; i++) {
+                    Coloured.add(-1);
+                }
+
+                q.add(0);
+                Coloured.set(0 , 0);
+                boolean ans = true;
+                while (!q.isEmpty()) {
+                    int temp = q.poll();
+                    int color = Coloured.get(temp);
+                    int length = Adj.get(temp).size();
+                    for (int i = 0; i <length; i++) {
+                        int index = Adj.get(temp).get(i);
+                        if(Coloured.get(index)==-1){
+                            if(color == 0)
+                                Coloured.set(index , 1);
+                            else
+                                Coloured.set(index, 0);
+
+                            q.add(index);
+                        }
+                        else
+                        {
+                            if(Coloured.get(index)==color){
+                                ans = false;
+                                break;
+                            }
+                            else
+                                continue;
+                        }
+                    }
+                }
+                if(ans)
+                return true;
+                else
+                return false;
+    }
+}
+```
+
+#### Solution 4 (Java)
 
 - **Submitted:** 2026-12-10 17:56:22
 - **Status:** Correct
@@ -76,7 +251,7 @@ class Solution {
 }
 ```
 
-#### Solution 2 (Java)
+#### Solution 5 (Java)
 
 - **Submitted:** 2026-12-10 17:56:08
 - **Status:** Correct
@@ -129,4 +304,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/10/2026, 6:10:53 PM*
+*Generated on: 12/10/2026, 6:33:24 PM*
