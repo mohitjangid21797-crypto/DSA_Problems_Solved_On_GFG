@@ -11,9 +11,71 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (4)
+### Accepted Solutions (5)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-20 17:36:29
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public int thirdLargest(List<Integer> arr) {
+        // code here
+        if(arr.size()<3)
+        return -1;
+        PriorityQueue<Integer>pq = new PriorityQueue<>();
+        for(int i = 0 ; i<3 ; i++){
+            int num = arr.get(i);
+            pq.add(num);
+        }
+        
+        for(int i = 3 ; i<arr.size() ; i++){
+            int top = pq.peek();
+            int num = arr.get(i);
+            if(num>top){
+                pq.poll();
+                pq.add(num);
+            }
+        }
+        return pq.poll();
+    }
+}
+```
+
+#### Solution 2 (Java)
+
+- **Submitted:** 2026-12-20 17:36:18
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public int thirdLargest(List<Integer> arr) {
+        // code here
+        if(arr.size()<3)
+        return -1;
+        PriorityQueue<Integer>pq = new PriorityQueue<>();
+        for(int i = 0 ; i<3 ; i++){
+            int num = arr.get(i);
+            pq.add(num);
+        }
+        
+        for(int i = 3 ; i<arr.size() ; i++){
+            int top = pq.peek();
+            int num = arr.get(i);
+            if(num>top){
+                pq.poll();
+                pq.add(num);
+            }
+        }
+        return pq.poll();
+    }
+}
+```
+
+#### Solution 3 (Java)
 
 - **Submitted:** 2026-09-26 21:34:51
 - **Status:** Correct
@@ -31,7 +93,7 @@ class Solution {
 };
 ```
 
-#### Solution 2 (Java)
+#### Solution 4 (Java)
 
 - **Submitted:** 2026-09-26 20:43:28
 - **Status:** Correct
@@ -49,7 +111,7 @@ class Solution {
 };
 ```
 
-#### Solution 3 (Java)
+#### Solution 5 (Java)
 
 - **Submitted:** 2026-09-26 20:37:34
 - **Status:** Correct
@@ -67,22 +129,4 @@ class Solution {
 };
 ```
 
-#### Solution 4 (Java)
-
-- **Submitted:** 2026-07-17 21:08:58
-- **Status:** Correct
-- **Marks:** 2
-
-```java
-class Solution {
-  public:
-    int thirdLargest(vector<int> &arr) {
-       if(arr.size()==2||arr.size()==1)
-       return -1;
-       sort(arr.begin() , arr.end());
-       return arr[arr.size()-3];
-    }
-};
-```
-
-*Generated on: 12/20/2026, 5:49:49 PM*
+*Generated on: 12/20/2026, 5:51:34 PM*
